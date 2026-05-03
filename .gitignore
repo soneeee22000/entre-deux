@@ -40,3 +40,9 @@ docker-compose.override.yml
 
 # Ruff
 .ruff_cache/
+
+# Database backups (contain bcrypt hashes + patient data — never commit)
+backups/
+*.sql
+*.sql.gz
+*.dump

@@ -15,7 +15,11 @@ _Filling the gap between doctor appointments with consent-first, audit-logged in
 [![Mistral AI](https://img.shields.io/badge/Mistral_AI-Small_4_+_Voxtral-FF7000)](https://mistral.ai)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**[Live Demo](https://entre-deux-web-102991984200.europe-west1.run.app)** | Login: `sophie@entredeux.demo` / `sophie2024!`
+**[Run locally in 60 seconds](#quick-start-docker)** &nbsp;·&nbsp; Demo login: `sophie@entredeux.demo` / `sophie2024!`
+
+<br/>
+
+<img src="docs/screenshots/01-dashboard-desktop.png" alt="Entre Deux dashboard — Sophie Martin's 3-month diabetes journey" width="900" />
 
 </div>
 
@@ -84,6 +88,48 @@ Installable as a Progressive Web App on mobile devices. Service worker caches th
 
 ---
 
+## Screenshots
+
+> All screenshots show real demo data from `python -m scripts.seed_demo` — Sophie Martin, a fictional patient with a 3-month diabetes journey.
+
+### Lab Results — grouped trends, range bars, plain-French explanations
+
+<img src="docs/screenshots/02-lab-results-desktop.png" alt="Lab Results — HbA1c trending 8.2 → 7.6 → 7.1%, Glucose à jeun 8.5 → 7.2 → 6.1 mmol/L, with traffic-light range bars" width="900" />
+
+HbA1c, fasting glucose, cholesterol and creatinine grouped per LOINC code with trend arrows (`En amelioration` / `En hausse`), traffic-light range bars, and the latest value highlighted.
+
+### Voice + Text Journal — empathetic AI responses
+
+<img src="docs/screenshots/03-journal-desktop.png" alt="Journal — Sophie's 6 entries showing emotional journey from overwhelm to recovery" width="900" />
+
+Patients write or record how they feel. Voxtral transcribes audio, Mistral Small structures the entry into a FHIR `QuestionnaireResponse` (symptoms, emotional state, severity) and replies in empathetic French.
+
+### Visit Brief — generate FHIR Composition + PDF export
+
+<img src="docs/screenshots/04-visit-brief-desktop.png" alt="Visit Brief — date range picker plus list of previously generated briefs" width="900" />
+
+Pick a date range, generate a 4-section visit brief (key changes, symptom evolution, lab trends, suggested questions), and download it as a formatted PDF for the next appointment.
+
+### Settings — consent management
+
+<img src="docs/screenshots/05-settings-desktop.png" alt="Settings page with patient information and consent toggles" width="900" />
+
+GDPR-style consent management: every AI scope is granted explicitly via a FHIR `Consent` resource and can be revoked. Logout clears tokens.
+
+### Mobile-first PWA
+
+<p align="center">
+<img src="docs/screenshots/01-dashboard-mobile.png" width="260" alt="Mobile dashboard" />
+&nbsp;&nbsp;
+<img src="docs/screenshots/02-lab-results-mobile.png" width="260" alt="Mobile lab results" />
+&nbsp;&nbsp;
+<img src="docs/screenshots/03-journal-mobile.png" width="260" alt="Mobile journal" />
+</p>
+
+Installable as a Progressive Web App. 44px touch targets, 16px input font (no iOS auto-zoom), service worker caches the app shell for offline use.
+
+---
+
 ## Architecture
 
 ```mermaid
@@ -108,7 +154,7 @@ graph TB
         Voxtral["Voxtral Mini<br/>Audio Transcription"]
     end
 
-    subgraph DB["Cloud SQL PostgreSQL 16"]
+    subgraph DB["PostgreSQL 16"]
         JSONB["FHIR R5 JSONB<br/>8 tables"]
     end
 
@@ -237,7 +283,7 @@ erDiagram
 | **Frontend** | React 19, TypeScript (strict), Tailwind CSS 4, shadcn/ui    | Mobile-first patient PWA interface                               |
 | **Database** | PostgreSQL 16, JSONB, asyncpg                               | FHIR resources stored as validated JSONB                         |
 | **PDF**      | reportlab                                                   | Visit brief PDF generation                                       |
-| **Deploy**   | Docker, Google Cloud Run (europe-west1), Cloud SQL          | Production deployment in Paris region                            |
+| **Deploy**   | Docker, Docker Compose                                      | Self-hosted; previously deployed to Cloud Run + Cloud SQL        |
 | **Testing**  | pytest (105), vitest (83), Playwright (19)                  | 207 total tests across unit, integration, and E2E                |
 | **CI/CD**    | GitHub Actions (4 jobs), Docker Compose                     | Automated lint, mypy strict, test, build, E2E                    |
 
@@ -535,20 +581,17 @@ entre-deux/
 
 ## Deployment
 
-Deployed on **Google Cloud Run** in `europe-west1` (Paris).
+Self-hosted via Docker Compose (see [Quick Start](#quick-start-docker)). Originally deployed to **Google Cloud Run** + **Cloud SQL** in `europe-west1` (Paris); production stack was retired to keep this open as a self-hostable reference.
 
-| Service     | URL                                                        |
-| ----------- | ---------------------------------------------------------- |
-| Frontend    | `https://entre-deux-web-102991984200.europe-west1.run.app` |
-| Backend API | `https://entre-deux-api-102991984200.europe-west1.run.app` |
+The repo includes a `.github/workflows/deploy.yml` workflow that redeploys to Cloud Run on `workflow_dispatch` if you wire up a fresh GCP project and the `GCP_PROJECT_ID` / `GCP_SA_KEY` secrets.
 
 ```bash
-# Deploy manually
+# Local
+docker compose up --build
+
+# Re-deploy to Cloud Run (after creating a new GCP project)
 gcloud run deploy entre-deux-api --source=./backend --region=europe-west1
 gcloud run deploy entre-deux-web --source=./frontend --region=europe-west1
-
-# Or use GitHub Actions workflow
-gh workflow run deploy.yml
 ```
 
 ---
@@ -609,8 +652,6 @@ This project is licensed under the MIT License. See [LICENSE](LICENSE) for detai
 
 <div align="center">
 
-Built with [Mistral AI](https://mistral.ai) | [FHIR R5](https://hl7.org/fhir/R5/) | [FastAPI](https://fastapi.tiangolo.com) | [React](https://react.dev)
-
-Deployed on [Google Cloud Run](https://cloud.google.com/run) (europe-west1, Paris)
+Built with [Mistral AI](https://mistral.ai) · [FHIR R5](https://hl7.org/fhir/R5/) · [FastAPI](https://fastapi.tiangolo.com) · [React](https://react.dev)
 
 </div>
