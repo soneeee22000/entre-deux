@@ -5,7 +5,7 @@ on:
 
 env:
   PROJECT_ID: ${{ secrets.GCP_PROJECT_ID }}
-  REGION: europe-west1
+  REGION: us-central1
 
 jobs:
   deploy-backend:
@@ -27,8 +27,9 @@ jobs:
           gcloud run deploy entre-deux-api \
             --source=./backend \
             --region=${{ env.REGION }} \
+            --port=8000 \
             --allow-unauthenticated \
-            --add-cloudsql-instances=${{ env.PROJECT_ID }}:${{ env.REGION }}:entre-deux-db-v2 \
+            --add-cloudsql-instances=${{ env.PROJECT_ID }}:europe-west1:entre-deux-db-v2 \
             --set-env-vars="APP_ENV=production" \
             --set-secrets="MISTRAL_API_KEY=MISTRAL_API_KEY:latest,DATABASE_URL=DATABASE_URL:latest,DATABASE_URL_SYNC=DATABASE_URL_SYNC:latest,JWT_SECRET_KEY=JWT_SECRET_KEY:latest" \
             --min-instances=0 \
@@ -63,6 +64,7 @@ jobs:
           gcloud run deploy entre-deux-web \
             --source=./frontend \
             --region=${{ env.REGION }} \
+            --port=80 \
             --allow-unauthenticated \
             --set-env-vars="BACKEND_URL=${{ steps.backend-url.outputs.url }}" \
             --min-instances=0 \
