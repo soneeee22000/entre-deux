@@ -28,6 +28,7 @@ jobs:
             --source=./backend \
             --region=${{ env.REGION }} \
             --allow-unauthenticated \
+            --add-cloudsql-instances=${{ env.PROJECT_ID }}:${{ env.REGION }}:entre-deux-db-v2 \
             --set-env-vars="APP_ENV=production" \
             --set-secrets="MISTRAL_API_KEY=MISTRAL_API_KEY:latest,DATABASE_URL=DATABASE_URL:latest,DATABASE_URL_SYNC=DATABASE_URL_SYNC:latest,JWT_SECRET_KEY=JWT_SECRET_KEY:latest" \
             --min-instances=0 \
