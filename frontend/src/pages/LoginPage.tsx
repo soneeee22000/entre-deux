@@ -8,9 +8,12 @@ import { useAuth } from "@/lib/use-auth";
 import { ApiRequestError } from "@/lib/api";
 import heroImage from "@/assets/hero.png";
 
+const DEMO_EMAIL = "sophie@entredeux.demo";
+const DEMO_PASSWORD = "sophie2024!";
+
 export function LoginPage() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState(DEMO_EMAIL);
+  const [password, setPassword] = useState(DEMO_PASSWORD);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState("");
 
@@ -50,6 +53,9 @@ export function LoginPage() {
           </h1>
           <p className="text-base text-muted-foreground">
             Accedez a votre espace sante
+          </p>
+          <p className="mt-2 text-xs text-muted-foreground/70">
+            Compte de demonstration pre-rempli
           </p>
         </div>
 
