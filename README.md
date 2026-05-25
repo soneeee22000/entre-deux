@@ -15,7 +15,7 @@ _Filling the gap between doctor appointments with consent-first, audit-logged in
 [![Mistral AI](https://img.shields.io/badge/Mistral_AI-Small_4_+_Voxtral-FF7000)](https://mistral.ai)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**[Live Demo](https://entre-deux-web-102991984200.us-central1.run.app)** &nbsp;·&nbsp; **[Run locally in 60 seconds](#quick-start-docker)** &nbsp;·&nbsp; Demo login: `sophie@entredeux.demo` / `sophie2024!`
+**[Run locally in 60 seconds](#quick-start-docker)** &nbsp;·&nbsp; Demo login: `sophie@entredeux.demo` / `sophie2024!`
 
 <br/>
 
